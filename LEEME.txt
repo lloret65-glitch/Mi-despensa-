@@ -1,0 +1,29 @@
+MI DESPENSA · VERSIÓN 2.0
+
+Qué incluye
+- Inventario de productos con cantidad, unidad, categoría y fecha de caducidad.
+- Fotografías desde cámara o galería, guardadas en el dispositivo.
+- Vista ampliada de las fotografías al tocar la miniatura.
+- Búsqueda por nombre y filtro por categoría.
+- Avisos visuales de productos caducados o próximos a caducar (7 días).
+- Lista de la compra, marcar artículos y pasarlos al inventario.
+- Copia de seguridad completa en JSON, incluidas las fotografías.
+- Restauración de una copia, sustituyendo los datos actuales tras confirmación.
+- Almacenamiento local y funcionamiento sin conexión tras la primera carga.
+
+Instalación en FreeYond M5A (Android 13)
+1. Publica el contenido de esta carpeta en un alojamiento HTTPS.
+2. Abre esa dirección en Google Chrome en el teléfono.
+3. En el menú ⋮ elige «Instalar aplicación» o «Añadir a pantalla de inicio».
+4. Abre MI DESPENSA desde el icono.
+
+Copias de seguridad
+Entra en Ajustes > Exportar copia de seguridad. Guarda el archivo JSON en un lugar seguro (por ejemplo, Google Drive o un ordenador). Para recuperar los datos, selecciona el archivo en «Restaurar copia». La restauración reemplaza los datos actuales.
+
+Importante
+- Esta versión es una PWA instalable, no un APK nativo.
+- No está publicada todavía en Internet: para instalarla como aplicación hace falta alojar los archivos en HTTPS.
+- Los datos son locales y privados en ese dispositivo; no hay sincronización entre móviles.
+- Los avisos de caducidad se muestran dentro de la app al abrirla. No hay alarmas programadas del sistema ni notificaciones cuando la app está cerrada.
+- Las fotos se reducen para ahorrar espacio, pero las copias con muchas fotos pueden ocupar bastante.
+- No borres los datos del sitio en Chrome sin antes exportar una copia.
