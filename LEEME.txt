@@ -1,27 +1,13 @@
-MI DESPENSA v4 - Android 13 / PWA
+MI DESPENSA v6 - reparación de base de datos
 
-NOVEDADES
-- Elegir fotografía desde galería/archivos o hacer una foto con la cámara.
-- Crear, renombrar, colorear y borrar categorías. Si se borra una categoría, sus productos pasan a otra categoría.
-- Tema claro y oscuro.
-- Apartado principal llamado Despensa, con selector para ordenar por categoría o fecha de caducidad.
-- Controles + y - para ajustar cantidades.
-- Al bajar un producto a cero, se pregunta si se desea pasarlo a la lista de compra. Si se confirma, sale del inventario y entra en la lista.
-- Compartir por WhatsApp la lista de compra pendiente.
-- Copia de seguridad e importación con fotografías, categorías y tema.
+Esta versión corrige el error «One of the specified object stores was not found».
 
-PUBLICAR EN EL REPOSITORIO EXISTENTE
+Al iniciar, la aplicación comprueba si existen las tablas locales products y shopping. Si falta alguna, actualiza la versión interna de IndexedDB y crea solo las tablas ausentes, sin borrar las existentes. Los datos antiguos se conservan.
+
+ACTUALIZACIÓN
 1. Descomprime este ZIP.
-2. En GitHub, abre el repositorio mi-despensa.
-3. Sube y confirma los archivos nuevos reemplazando los anteriores: index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png y LEEME.txt.
-4. En Settings > Pages, configura Deploy from a branch, rama principal y carpeta /(root).
-5. Abre la dirección Pages con Chrome Android. Recarga la página para obtener la versión nueva. Si la PWA ya estaba instalada, ciérrala por completo y vuelve a abrirla; puede requerir una recarga adicional para actualizar el service worker.
+2. Sube los seis archivos al mismo repositorio GitHub y confirma los cambios.
+3. Espera a que GitHub Pages publique la actualización.
+4. Cierra completamente Opera, vuelve a abrir la dirección de la aplicación y recarga.
 
-DATOS Y COMPATIBILIDAD
-- Mantiene la misma base IndexedDB de la versión anterior (mi-despensa-db) para conservar productos y lista ya guardados en el mismo navegador/origen.
-- Las categorías y el tema se guardan en localStorage.
-- Los datos no se sincronizan entre dispositivos. Haz copias periódicas.
-- GitHub Pages publica los archivos de la app; el inventario y las fotos permanecen en el almacenamiento local del navegador.
-- Es una PWA, no un APK nativo.
-
-ACTUALIZACIÓN v4: sustituye los seis archivos en el mismo repositorio y confirma cambios. El service worker usa caché v4 para forzar la descarga de la versión nueva.
+NO borres los datos del sitio, el almacenamiento ni la base de datos del navegador.

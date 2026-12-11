@@ -60,7 +60,8 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 <div class="wide"><label for="expiry">Caducidad / consumo preferente</label><input id="expiry" type="date"></div>
 <div class="wide"><label>Fotografía (opcional)</label><div class="photo-actions"><button type="button" class="secondary" id="galleryBtn">Elegir de galería / archivos</button><button type="button" class="secondary" id="cameraBtn">Hacer foto</button></div><input id="galleryPhoto" type="file" accept="image/*" hidden><input id="cameraPhoto" type="file" accept="image/*" capture="environment" hidden><p id="photoStatus" class="small">Puedes elegir una imagen guardada o hacer una foto nueva.</p></div>
 </div>
-<div class="actions"><button type="submit">Guardar producto</button><button type="button" class="secondary" id="cancelEdit">Limpiar</button></div>
+<div class="actions"><button type="button" id="saveProduct">Guardar producto</button><button type="button" class="secondary" id="cancelEdit">Limpiar</button></div>
+<p id="saveStatus" class="small" role="status" aria-live="polite"></p>
 </form>
 </div>
 <div class="panel"><div class="grid"><div class="wide"><label for="search">Buscar en la despensa</label><input id="search" placeholder="Escribe el nombre del producto"></div><div><label for="filter">Filtrar categoría</label><select id="filter"><option value="">Todas</option></select></div><div><label>Ordenar productos</label><div class="actions" style="margin:0"><button type="button" id="sortCategory">Por categoría</button><button type="button" id="sortExpiry" class="secondary">Por caducidad</button></div></div></div></div>
@@ -93,8 +94,17 @@ function loadCats(){try{let x=JSON.parse(localStorage.getItem(CATKEY));return Ar
 function saveCats(){localStorage.setItem(CATKEY,JSON.stringify(categories))}
 function applyTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem(THEMEKEY,t);$('lightTheme').classList.toggle('active',t==='light');$('darkTheme').classList.toggle('active',t==='dark')}
 const savedTheme=localStorage.getItem(THEMEKEY)||'light';document.documentElement.dataset.theme=savedTheme;
-function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{let d=r.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});if(!d.objectStoreNames.contains(SHOP))d.createObjectStore(SHOP,{keyPath:'id'});};r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
-function req(store,mode,fn){return new Promise((resolve,reject)=>{let tx=db.transaction(store,mode),r=fn(tx.objectStore(store));r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function openDB(){return new Promise((resolve,reject)=>{
+ const ensureStores=(database)=>{let missing=[];if(!database.objectStoreNames.contains(STORE))missing.push(STORE);if(!database.objectStoreNames.contains(SHOP))missing.push(SHOP);return missing};
+ const upgrade=(request)=>{request.onupgradeneeded=()=>{let d=request.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});if(!d.objectStoreNames.contains(SHOP))d.createObjectStore(SHOP,{keyPath:'id'});};};
+ let first=indexedDB.open(DB);
+ first.onerror=()=>reject(first.error||Error('No se pudo abrir la base de datos.'));
+ first.onupgradeneeded=()=>{let d=first.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});if(!d.objectStoreNames.contains(SHOP))d.createObjectStore(SHOP,{keyPath:'id'});};
+ first.onsuccess=()=>{let d=first.result,missing=ensureStores(d);if(!missing.length){db=d;d.onversionchange=()=>d.close();resolve();return;}
+  let nextVersion=d.version+1;d.close();let second=indexedDB.open(DB,nextVersion);upgrade(second);second.onerror=()=>reject(second.error||Error('No se pudieron actualizar las tablas locales.'));second.onsuccess=()=>{db=second.result;db.onversionchange=()=>db.close();let stillMissing=ensureStores(db);if(stillMissing.length){db.close();reject(Error('Faltan tablas locales: '+stillMissing.join(', ')));}else resolve();};
+ };
+ })}
+function req(store,mode,fn){return new Promise((resolve,reject)=>{try{if(!db)throw Error('La base de datos aún no está lista. Recarga la página.');if(!db.objectStoreNames.contains(store))throw Error('No existe la tabla local «'+store+'». Cierra y vuelve a abrir la aplicación para completar la reparación.');let tx=db.transaction(store,mode),r=fn(tx.objectStore(store)),result; r.onsuccess=()=>{result=r.result};r.onerror=()=>reject(r.error||Error('Error leyendo/escribiendo datos'));tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error||Error('No se pudo completar el guardado'));tx.onabort=()=>reject(tx.error||Error('La operación fue cancelada'));}catch(e){reject(e)}})}
 const all=s=>req(s,'readonly',x=>x.getAll()),put=(s,v)=>req(s,'readwrite',x=>x.put(v)),del=(s,id)=>req(s,'readwrite',x=>x.delete(id)),clear=s=>req(s,'readwrite',x=>x.clear());
 const $=id=>document.getElementById(id);
 function makeId(){return (globalThis.crypto&&typeof crypto.randomUUID==='function')?crypto.randomUUID():('p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));}
@@ -122,7 +132,28 @@ document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=async()=>{let p=(
 document.querySelectorAll('[data-photo]').forEach(im=>im.onclick=()=>{$('viewer').style.display='flex';$('viewer').querySelector('img').src=im.src});
 }
 async function edit(id){let p=(await all(STORE)).find(x=>x.id===id);if(!p)return;$('editId').value=p.id;$('name').value=p.name;setQty(p.quantity);$('unit').value=p.unit;$('category').value=p.category;$('expiry').value=p.expiry||'';currentPhoto=p.photo||'';$('photoStatus').textContent=currentPhoto?'Este producto ya tiene una fotografía. Puedes sustituirla.':'Sin fotografía seleccionada.';$('formTitle').textContent='Editar producto';window.scrollTo({top:0,behavior:'smooth'})}
-$('productForm').addEventListener('submit',async e=>{e.preventDefault();const saveButton=$('productForm').querySelector('button[type=submit]');saveButton.disabled=true;saveButton.textContent='Guardando…';try{let id=$('editId').value||makeId(),old=(await all(STORE)).find(p=>p.id===id),p={id,name:$('name').value.trim(),quantity:formQty,unit:$('unit').value,category:$('category').value,expiry:$('expiry').value,photo:currentPhoto||old?.photo||''};if(!p.name)throw Error('Escribe el nombre del producto.');if(!p.category)throw Error('Selecciona una categoría.');if(p.quantity===0){await moveZeroToShopping(p);alert('El producto estaba a cero y se ha pasado a la lista de la compra.')}else await put(STORE,p);resetForm();await render();await renderShop();}catch(err){alert('No se pudo guardar el producto: '+(err.message||err));}finally{saveButton.disabled=false;saveButton.textContent='Guardar producto';}});
+async function saveProduct(){
+ const saveButton=$('saveProduct'),status=$('saveStatus');
+ saveButton.disabled=true;saveButton.textContent='Guardando…';status.textContent='Guardando producto…';
+ try{
+  if(!db)throw Error('La base de datos no está lista. Recarga la página y vuelve a intentarlo.');
+  const name=$('name').value.trim();
+  if(!name){$('name').focus();throw Error('Escribe el nombre del producto.');}
+  if(!categories.length)throw Error('Primero crea al menos una categoría en Ajustes.');
+  const id=$('editId').value||makeId();
+  const old=(await all(STORE)).find(p=>p.id===id);
+  const p={id,name,quantity:formQty,unit:$('unit').value,category:$('category').value||categories[0].name,expiry:$('expiry').value,photo:currentPhoto||old?.photo||''};
+  if(!Number.isFinite(Number(p.quantity))||Number(p.quantity)<0)throw Error('La cantidad no es válida.');
+  if(Number(p.quantity)===0){await moveZeroToShopping(p);status.textContent='Producto agotado: añadido a la lista de la compra.';}
+  else {await put(STORE,p);status.textContent='Producto guardado correctamente.';}
+  resetForm();await render();await renderShop();
+ }catch(err){
+  status.textContent='No se pudo guardar: '+(err.message||String(err));
+  alert(status.textContent);
+ }finally{saveButton.disabled=false;saveButton.textContent='Guardar producto';}
+}
+$('saveProduct').addEventListener('click',saveProduct);
+$('productForm').addEventListener('submit',e=>{e.preventDefault();saveProduct()});
 async function renderShop(){let list=await all(SHOP);$('shoppingItems').innerHTML=list.length?list.map(p=>`<div class="item"><div style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-done="${p.id}" ${p.done?'checked':''}><div style="flex:1">${p.done?'<s>':''}<strong>${esc(p.name)}</strong>${p.done?'</s>':''}<div class="muted">${p.auto?'Añadido al agotarse':''}</div></div></div><div class="actions"><button class="danger" data-rmshop="${p.id}">Quitar</button></div></div>`).join(''):'<div class="empty">Tu lista está vacía.</div>';
 document.querySelectorAll('[data-done]').forEach(c=>c.onchange=async()=>{let p=list.find(x=>x.id===c.dataset.done);p.done=c.checked;await put(SHOP,p);renderShop()});document.querySelectorAll('[data-rmshop]').forEach(b=>b.onclick=async()=>{await del(SHOP,b.dataset.rmshop);renderShop()})}
 $('shopForm').onsubmit=async e=>{e.preventDefault();await addToShopping($('shopName').value.trim(),1,'unidades');$('shopName').value='';renderShop()};
@@ -135,6 +166,6 @@ $('export').onclick=async()=>{let data={version:2,created:new Date().toISOString
 $('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.products)||!Array.isArray(d.shopping))throw Error('Formato no válido');if(!confirm('Se sustituirán los datos actuales. ¿Continuar?'))return;await clear(STORE);await clear(SHOP);for(let p of d.products)await put(STORE,p);for(let p of d.shopping)await put(SHOP,p);if(Array.isArray(d.categories)){categories=d.categories;saveCats()}if(d.theme)applyTheme(d.theme);renderCategories();alert('Copia restaurada');render();renderShop()}catch(err){alert('No se pudo restaurar: '+err.message)}e.target.value=''};
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['inventory','shopping','settings','backup'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='shopping')renderShop();if(b.dataset.tab==='settings')renderCategories()});
 $('sortCategory').onclick=()=>{sortMode='category';$('sortCategory').className='';$('sortExpiry').className='secondary';render()};$('sortExpiry').onclick=()=>{sortMode='expiry';$('sortExpiry').className='';$('sortCategory').className='secondary';render()};$('search').oninput=render;$('filter').onchange=render;$('viewer').onclick=()=>{$('viewer').style.display='none';$('viewer').querySelector('img').src=''};
-(async()=>{await openDB();fillCategories();setQty(1);applyTheme(savedTheme);await render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
+(async()=>{try{await openDB();fillCategories();setQty(1);applyTheme(savedTheme);await render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});}catch(err){const msg='No se pudo iniciar el almacenamiento: '+(err.message||String(err));$('saveStatus').textContent=msg;alert(msg);}})();
 </script>
 </body></html>
