@@ -1,11 +1,11 @@
 {
   "name": "MI DESPENSA",
   "short_name": "Mi Despensa",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#f5f7f2",
-  "theme_color": "#183d32",
-  "lang": "es",
+  "background_color": "#f4f7f4",
+  "theme_color": "#246b52",
+  "description": "Inventario personal de alimentos y lista de la compra",
   "icons": [
     {
       "src": "icon-192.png",

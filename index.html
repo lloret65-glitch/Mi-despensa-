@@ -1,92 +1,137 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#183d32"><link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#246b52">
+<link rel="manifest" href="manifest.webmanifest">
 <title>MI DESPENSA</title>
 <style>
-:root{--g:#183d32;--g2:#285747;--bg:#f5f7f2;--ink:#20302a;--muted:#718078;--line:#e1e8e1;--mint:#e8f0e8;--orange:#a85c20;--red:#b64040}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--g);color:white;padding:19px 17px 17px;border-radius:0 0 23px 23px}
-.brand{font-size:20px;font-weight:850;letter-spacing:.7px}header p{margin:7px 0 0;color:#d9e8dc;font-size:13px}
-main{max-width:760px;margin:auto;padding:15px 13px 100px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{display:block;color:var(--g);font-size:23px}.stat small{font-size:10px;color:var(--muted);font-weight:700}
-h2{font-size:20px;margin:20px 2px 12px}.head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-button{font:600 13px system-ui;cursor:pointer}.primary{background:var(--g);color:white;border:0;border-radius:12px;padding:11px 14px}.soft{background:var(--mint);color:var(--g);border:0;border-radius:10px;padding:9px 11px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:4}
-nav button{border:0;background:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}nav button span{font-size:20px}nav button.active{color:var(--g)}
-input,select{width:100%;padding:11px;border:1px solid #d8e2d9;border-radius:10px;background:white;font:inherit;margin:5px 0 12px;color:var(--ink)}
-label{font-size:12px;color:var(--muted);font-weight:700}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wide{grid-column:1/-1}
-.product{display:flex;gap:12px;align-items:center}.thumb{width:68px;height:68px;object-fit:cover;border-radius:11px;background:var(--mint);flex:none;cursor:zoom-in}.prodtext{min-width:0;flex:1}.prodtext strong{display:block;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:4px}
-.tag{font-size:10px;font-weight:700;border-radius:20px;padding:4px 7px;background:var(--mint);color:var(--g);display:inline-block;margin-top:5px}.warn{background:#fff0df;color:#965018}.bad{background:#fde9e9;color:var(--red)}
-.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.actions button{border:0;border-radius:9px;padding:7px 9px;background:#f0f4f0;color:var(--g)}
-.empty{text-align:center;padding:25px 10px;color:var(--muted);background:white;border:1px dashed #cbd8ce;border-radius:15px}.hint{font-size:12px;color:var(--muted);line-height:1.5}
-.hidden{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#viewer{position:fixed;inset:0;background:#000e;z-index:20;display:none;align-items:center;justify-content:center;padding:15px}#viewer img{max-width:100%;max-height:90vh;object-fit:contain;border-radius:5px}#viewer.show{display:flex}#viewer:after{content:"Toca la imagen para cerrar";position:absolute;bottom:20px;color:white;font-size:12px}
-#toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#20382e;color:#fff;padding:10px 15px;border-radius:11px;display:none;z-index:30;font-size:13px}
-@media(min-width:560px){main{padding-top:22px}.thumb{width:82px;height:82px}}
-</style></head>
+:root{--green:#246b52;--bg:#f4f7f4;--surface:#fff;--ink:#20342b;--muted:#66766d;--line:#dce6de;--soft:#e7eee8;--danger:#a43d3d;--shadow:0 2px 12px #163b2410}
+:root[data-theme="dark"]{--green:#70c49a;--bg:#111a15;--surface:#1b2820;--ink:#edf5ef;--muted:#a9b9ae;--line:#34483a;--soft:#293b30;--danger:#f08080;--shadow:0 2px 12px #0005}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif;transition:background .2s,color .2s}
+header{background:#246b52;color:white;padding:20px 18px 17px}header h1{margin:0;font-size:25px}header p{margin:5px 0 0;opacity:.9}
+main{max-width:780px;margin:auto;padding:15px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+button{border:0;border-radius:12px;padding:11px 14px;background:var(--green);color:white;font-weight:650;font-size:14px;cursor:pointer}
+.tabs button{background:var(--soft);color:var(--ink)}.tabs button.active{background:var(--green);color:white}
+.panel,.item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+h2{font-size:19px;margin:0 0 12px}h3{margin:0 0 4px;font-size:16px}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;color:var(--ink)}
+input[type=color]{height:44px;padding:4px}input[type=checkbox]{width:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.secondary{background:var(--soft);color:var(--ink)}.danger{background:var(--danger);color:white}.share{background:#168b52}
+.muted{color:var(--muted);font-size:13px}.small{font-size:12px;color:var(--muted)}
+.itemtop{display:flex;gap:12px;align-items:center}.thumb{width:66px;height:66px;object-fit:cover;border-radius:12px;background:var(--soft);flex:none;cursor:zoom-in}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;margin:3px 4px 0 0;color:#14251b}
+.warn{color:#d17a25}.expired{color:#df6565}.hidden{display:none}.empty{color:var(--muted);text-align:center;padding:24px}
+.stepper{display:inline-flex;align-items:center;gap:10px;background:var(--soft);padding:4px;border-radius:12px;margin-top:8px}
+.stepper button{width:34px;height:34px;padding:0;font-size:20px;line-height:1;border-radius:9px}
+.stepper strong{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+.category-row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.category-row:last-child{border:0}
+.swatch{width:22px;height:22px;border-radius:50%;border:1px solid #8885;flex:none}
+.cat-name{flex:1;min-width:0}.cat-actions{display:flex;gap:5px}.cat-actions button{padding:8px 10px}
+.photo-actions{display:flex;gap:8px;flex-wrap:wrap}.photo-actions button{flex:1}
+#viewer{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:5}#viewer img{max-width:96vw;max-height:92vh;object-fit:contain}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+</style>
+</head>
 <body>
-<header><div class="brand">🥫 MI DESPENSA</div><p>Todo en su sitio. Tu despensa, siempre bajo control.</p></header>
+<header><h1>🥫 MI DESPENSA</h1><p>Tu inventario, siempre a mano.</p></header>
 <main>
-<section id="home">
-<div class="stats"><div class="stat"><b id="total">0</b><small>PRODUCTOS</small></div><div class="stat"><b id="soon">0</b><small>POR CADUCAR</small></div><div class="stat"><b id="pending">0</b><small>POR COMPRAR</small></div></div>
-<div class="head"><h2>Resumen</h2><button class="primary" onclick="newProduct()">＋ Añadir</button></div><div id="homeAlerts"></div>
-<div class="card row"><div><b>📦 Mi inventario</b><div class="meta">Todos tus productos y fotografías</div></div><button class="soft" onclick="page('inventory')">Abrir</button></div>
-<div class="card row" style="margin-top:9px"><div><b>🛒 Lista de la compra</b><div class="meta">Lo que necesitas reponer</div></div><button class="soft" onclick="page('shopping')">Abrir</button></div>
-<p class="hint">Tus datos se guardan en este dispositivo. La aplicación puede trabajar sin conexión después de instalarse.</p>
-</section>
-<section id="inventory" class="hidden"><div class="head"><h2>Mi inventario</h2><button class="primary" onclick="newProduct()">＋ Añadir</button></div><input id="search" placeholder="Buscar producto..." oninput="drawInventory()"><select id="filterCat" onchange="drawInventory()"><option value="">Todas las categorías</option><option>Despensa</option><option>Frigorífico</option><option>Congelador</option><option>Bebidas</option><option>Limpieza</option><option>Higiene</option><option>Otros</option></select><div id="products"></div></section>
-<section id="expiry" class="hidden"><h2>Caducidades</h2><p class="hint">Productos ordenados por fecha de caducidad.</p><div id="expiries"></div></section>
-<section id="shopping" class="hidden"><h2>Lista de la compra</h2><form id="buyForm" class="card"><label>Producto que necesitas</label><div class="row"><input id="buyName" required placeholder="Ej. leche" style="margin:5px 0;flex:1"><button class="primary">Añadir</button></div></form><div id="buys" style="margin-top:10px"></div></section>
-<section id="settings" class="hidden"><h2>Copias y ajustes</h2><div class="card"><b>💾 Copia de seguridad</b><p class="hint">Guarda todos tus productos, fechas, cantidades, lista de compra y fotografías en un archivo. Conserva ese archivo fuera del teléfono para poder recuperar tus datos.</p><button class="primary" style="width:100%" onclick="exportBackup()">Exportar copia de seguridad</button><label style="display:block;margin-top:16px">Restaurar una copia guardada</label><input id="backupFile" type="file" accept=".json,application/json"><button class="soft" style="width:100%" onclick="importBackup()">Restaurar copia</button></div><div class="card" style="margin-top:10px"><b>🔒 Tus datos</b><p class="hint">La información se guarda en este teléfono. No se envía a terceros ni se sincroniza con otros dispositivos. Si borras los datos de Chrome o desinstalas/limpias la aplicación, podrías perder el inventario. Haz copias periódicas.</p></div><div class="card" style="margin-top:10px"><b>ℹ️ Sobre MI DESPENSA</b><p class="hint">Versión 2.0 · Aplicación personal · Funciona sin conexión después de la primera carga. Los avisos de caducidad aparecen dentro de la aplicación cuando la abres.</p></div></section>
-<section id="editor" class="hidden"><div class="head"><h2 id="editorTitle">Añadir producto</h2><button class="soft" onclick="page('inventory')">Cancelar</button></div>
-<form id="productForm" class="card"><input id="pid" type="hidden">
-<label>Nombre del producto</label><input id="pname" required placeholder="Ej. Tomate triturado">
-<div class="grid"><div><label>Cantidad</label><input id="qty" value="1" placeholder="Ej. 2"></div><div><label>Unidad</label><select id="unit"><option>unidades</option><option>kg</option><option>g</option><option>l</option><option>ml</option><option>paquetes</option><option>latas</option><option>tarros</option></select></div>
-<div><label>Categoría</label><select id="cat"><option>Despensa</option><option>Frigorífico</option><option>Congelador</option><option>Bebidas</option><option>Limpieza</option><option>Higiene</option><option>Otros</option></select></div><div><label>Caducidad</label><input id="date" type="date"></div></div>
-<label>Fotografía (cámara o galería)</label><input id="photo" type="file" accept="image/*" capture="environment">
-<div id="photoPreview" class="hint">Puedes añadir una foto o dejarlo sin imagen.</div>
-<button class="primary wide" style="width:100%;margin-top:10px">Guardar producto</button></form></section>
-</main>
-<nav><button class="active" data-page="home" onclick="page('home')"><span>⌂</span>Inicio</button><button data-page="inventory" onclick="page('inventory')"><span>▤</span>Inventario</button><button data-page="expiry" onclick="page('expiry')"><span>◷</span>Fechas</button><button data-page="shopping" onclick="page('shopping')"><span>🛒</span>Compra</button><button data-page="settings" onclick="page('settings')"><span>⚙</span>Ajustes</button></nav>
-<div id="viewer" onclick="closeViewer()"><img id="viewerImg" alt="Fotografía ampliada"></div><div id="toast"></div>
-<script>
-const DB='mi-despensa-db',STORE='items',BUY='shopping';let db,items=[],buys=[],photoData=null;
-const el=id=>document.getElementById(id);
-function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{let d=r.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});if(!d.objectStoreNames.contains(BUY))d.createObjectStore(BUY,{keyPath:'id'})};r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>no(r.error)})}
-function all(store){return new Promise((ok,no)=>{let r=db.transaction(store).objectStore(store).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
-function put(store,obj){return new Promise((ok,no)=>{let r=db.transaction(store,'readwrite').objectStore(store).put(obj);r.onsuccess=()=>ok();r.onerror=()=>no(r.error)})}
-function del(store,id){return new Promise((ok,no)=>{let r=db.transaction(store,'readwrite').objectStore(store).delete(id);r.onsuccess=()=>ok();r.onerror=()=>no(r.error)})}
-async function refresh(){items=await all(STORE);buys=await all(BUY);drawAll()}
-function msg(t){el('toast').textContent=t;el('toast').style.display='block';setTimeout(()=>el('toast').style.display='none',2200)}
-function page(p){['home','inventory','expiry','shopping','settings','editor'].forEach(x=>el(x).classList.toggle('hidden',x!==p));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='inventory')drawInventory();if(p==='expiry')drawExpiry();if(p==='shopping')drawBuys()}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function days(d){if(!d)return null;return Math.ceil((new Date(d+'T00:00:00')-new Date(new Date().toDateString()))/86400000)}
-function stat(p){let d=days(p.date);if(d===null)return '';if(d<0)return 'Caducado';if(d===0)return 'Caduca hoy';if(d<=7)return `Caduca en ${d} días`;return ''}
-function dateText(d){return d?new Date(d+'T00:00:00').toLocaleDateString('es-ES'):'Sin fecha'}
-function badge(p){let s=stat(p),d=days(p.date);return `<span class="tag ${d!==null&&d<0?'bad':d!==null&&d<=7?'warn':''}">${s||'En inventario'}</span>`}
-function drawAll(){el('total').textContent=items.length;el('soon').textContent=items.filter(p=>p.date&&days(p.date)<=7).length;el('pending').textContent=buys.filter(x=>!x.done).length;let urgent=items.filter(p=>p.date&&days(p.date)<=7).sort((a,b)=>a.date.localeCompare(b.date));el('homeAlerts').innerHTML=urgent.length?`<div class="card"><b>⚠️ Atención a estas fechas</b>${urgent.slice(0,3).map(p=>`<div class="meta">${safe(p.name)} · ${badge(p)}</div>`).join('')}</div>`:'<p class="hint">No tienes avisos de caducidad próximos.</p>';drawInventory();drawExpiry();drawBuys()}
-function drawInventory(){let q=(el('search')?.value||'').toLowerCase(),cat=el('filterCat')?.value||'';let arr=items.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.cat===cat));el('products').innerHTML=arr.length?arr.map(p=>`<div class="card"><div class="product">${p.photo?`<img class="thumb" src="${p.photo}" alt="" onclick="viewPhoto('${p.id}')">`:`<div class="thumb" style="display:grid;place-items:center;font-size:28px">🥫</div>`}<div class="prodtext"><strong>${safe(p.name)}</strong><div class="meta">${safe(p.qty)} ${safe(p.unit)} · ${safe(p.cat)}</div><div class="meta">Caducidad: ${dateText(p.date)}</div>${badge(p)}</div></div><div class="actions"><button onclick="editProduct('${p.id}')">Editar</button><button onclick="addToBuy('${p.id}')">＋ Compra</button><button onclick="removeProduct('${p.id}')">Eliminar</button></div></div>`).join(''):'<div class="empty">Todavía no tienes productos.<br>Añade el primero con el botón superior.</div>'}
-function drawExpiry(){let arr=items.filter(p=>p.date).sort((a,b)=>a.date.localeCompare(b.date));el('expiries').innerHTML=arr.length?arr.map(p=>`<div class="card row"><div><b>${safe(p.name)}</b><div class="meta">${safe(p.qty)} ${safe(p.unit)} · ${dateText(p.date)}</div></div>${badge(p)}</div>`).join(''):'<div class="empty">Aún no has registrado fechas de caducidad.</div>'}
-function drawBuys(){el('buys').innerHTML=buys.length?buys.map(x=>`<div class="card row"><label style="display:flex;align-items:center;gap:9px"><input type="checkbox" ${x.done?'checked':''} onchange="toggleBuy('${x.id}')" style="width:19px;margin:0"><span style="${x.done?'text-decoration:line-through;color:#89958d':''}">${safe(x.name)}</span></label><div class="actions"><button onclick="stockBuy('${x.id}')">Al inventario</button><button onclick="removeBuy('${x.id}')">✕</button></div></div>`).join(''):'<div class="empty">Tu lista está vacía.</div>'}
-function newProduct(){photoData=null;el('productForm').reset();el('pid').value='';el('qty').value='1';el('photoPreview').textContent='Puedes añadir una foto o dejarlo sin imagen.';el('editorTitle').textContent='Añadir producto';page('editor')}
-async function editProduct(id){let p=items.find(x=>x.id===id);photoData=p.photo||null;el('pid').value=id;el('pname').value=p.name;el('qty').value=p.qty;el('unit').value=p.unit;el('cat').value=p.cat;el('date').value=p.date||'';el('photoPreview').innerHTML=photoData?`<img src="${photoData}" style="width:90px;height:90px;object-fit:cover;border-radius:10px" onclick="viewPhoto('${id}')"> <button type="button" class="soft" onclick="clearPhoto()">Quitar foto</button>`:'Sin fotografía';el('editorTitle').textContent='Editar producto';page('editor')}
-function clearPhoto(){photoData=null;el('photo').value='';el('photoPreview').textContent='Fotografía quitada.'}
-el('photo').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024){msg('La foto supera 8 MB. Elige una más pequeña.');e.target.value='';return}let im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{let c=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(im.width,im.height));c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);photoData=c.toDataURL('image/jpeg',.78);el('photoPreview').innerHTML=`<img src="${photoData}" style="width:90px;height:90px;object-fit:cover;border-radius:10px">`;URL.revokeObjectURL(url)};im.src=url});
-el('productForm').addEventListener('submit',async e=>{e.preventDefault();let id=el('pid').value||crypto.randomUUID();let old=items.find(x=>x.id===id);await put(STORE,{id,name:el('pname').value.trim(),qty:el('qty').value.trim()||'1',unit:el('unit').value,cat:el('cat').value,date:el('date').value,photo:photoData??old?.photo??null});await refresh();page('inventory');msg('Producto guardado')});
-async function removeProduct(id){if(confirm('¿Eliminar este producto?')){await del(STORE,id);await refresh();msg('Producto eliminado')}}
-function viewPhoto(id){let p=items.find(x=>x.id===id);if(p?.photo){el('viewerImg').src=p.photo;el('viewer').classList.add('show')}}
-function closeViewer(){el('viewer').classList.remove('show')}
-el('buyForm').addEventListener('submit',async e=>{e.preventDefault();let n=el('buyName').value.trim();if(n){await put(BUY,{id:crypto.randomUUID(),name:n,done:false});el('buyName').value='';await refresh()}})
-async function toggleBuy(id){let x=buys.find(y=>y.id===id);x.done=!x.done;await put(BUY,x);await refresh()}
-async function removeBuy(id){await del(BUY,id);await refresh()}
-async function addToBuy(id){let p=items.find(x=>x.id===id);await put(BUY,{id:crypto.randomUUID(),name:p.name,done:false});await refresh();msg('Añadido a la compra')}
-async function stockBuy(id){let x=buys.find(y=>y.id===id);let p={id:crypto.randomUUID(),name:x.name,qty:'1',unit:'unidades',cat:'Despensa',date:'',photo:null};await put(STORE,p);await del(BUY,id);await refresh();msg('Añadido al inventario')}
+<nav class="tabs">
+<button class="active" data-tab="inventory">Inventario</button>
+<button data-tab="shopping">Compra</button>
+<button data-tab="settings">Ajustes</button>
+<button data-tab="backup">Copias</button>
+</nav>
 
-function exportBackup(){let payload={app:'MI DESPENSA',version:2,createdAt:new Date().toISOString(),items,buys};let blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mi-despensa-copia-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);msg('Copia preparada para guardar')}
-async function importBackup(){let f=el('backupFile').files[0];if(!f){msg('Selecciona primero un archivo de copia');return}if(!confirm('La restauración sustituirá el inventario y la lista actuales por los datos de la copia. ¿Continuar?'))return;try{let data=JSON.parse(await f.text());if(data.app!=='MI DESPENSA'||!Array.isArray(data.items)||!Array.isArray(data.buys))throw new Error('Formato no válido');if(!data.items.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string')||!data.buys.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string'))throw new Error('Datos incompletos');let tx=db.transaction([STORE,BUY],'readwrite'),a=tx.objectStore(STORE),b=tx.objectStore(BUY);a.clear();b.clear();data.items.forEach(x=>a.put(x));data.buys.forEach(x=>b.put(x));await new Promise((ok,no)=>{tx.oncomplete=ok;tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error)});await refresh();el('backupFile').value='';msg('Copia restaurada correctamente')}catch(e){alert('No se pudo restaurar la copia. Comprueba que sea un archivo de MI DESPENSA válido.')}}
-(async()=>{try{await openDB();await refresh()}catch(e){msg('No se pudo abrir el almacenamiento local')}})();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-window.addEventListener('focus',()=>{if(db)refresh().catch(()=>{})});
-</script></body></html>
+<section id="inventory">
+<div class="panel">
+<h2 id="formTitle">Añadir producto</h2>
+<form id="productForm">
+<input type="hidden" id="editId">
+<div class="grid">
+<div class="wide"><label for="name">Producto *</label><input id="name" required maxlength="80" placeholder="Ej. Tomate triturado"></div>
+<div class="wide"><label>Cantidad</label><div class="stepper"><button type="button" class="secondary" id="formMinus">−</button><strong id="formQty">1</strong><button type="button" id="formPlus">+</button></div><input id="quantity" type="hidden" value="1"></div>
+<div><label for="unit">Unidad</label><select id="unit"><option>unidades</option><option>kg</option><option>g</option><option>l</option><option>ml</option><option>paquetes</option><option>latas</option></select></div>
+<div><label for="category">Categoría</label><select id="category"></select></div>
+<div class="wide"><label for="expiry">Caducidad / consumo preferente</label><input id="expiry" type="date"></div>
+<div class="wide"><label>Fotografía (opcional)</label><div class="photo-actions"><button type="button" class="secondary" id="galleryBtn">Elegir de galería / archivos</button><button type="button" class="secondary" id="cameraBtn">Hacer foto</button></div><input id="galleryPhoto" type="file" accept="image/*" hidden><input id="cameraPhoto" type="file" accept="image/*" capture="environment" hidden><p id="photoStatus" class="small">Puedes elegir una imagen guardada o hacer una foto nueva.</p></div>
+</div>
+<div class="actions"><button type="submit">Guardar producto</button><button type="button" class="secondary" id="cancelEdit">Limpiar</button></div>
+</form>
+</div>
+<div class="panel"><div class="grid"><div class="wide"><label for="search">Buscar en inventario</label><input id="search" placeholder="Escribe el nombre del producto"></div><div><label for="filter">Filtrar categoría</label><select id="filter"><option value="">Todas</option></select></div></div></div>
+<div id="items"></div>
+</section>
+
+<section id="shopping" class="hidden">
+<div class="panel"><h2>Lista de la compra</h2><form id="shopForm"><label for="shopName">Añadir a la lista</label><div class="grid"><div><input id="shopName" required placeholder="Ej. Leche"></div><div><button style="width:100%">Añadir</button></div></div></form><div class="actions"><button id="shareWhatsApp" class="share">Compartir por WhatsApp</button></div></div>
+<div id="shoppingItems"></div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="panel"><h2>Apariencia</h2><p class="muted">Elige cómo quieres ver MI DESPENSA.</p><div class="actions"><button id="lightTheme" class="secondary">☀️ Tema claro</button><button id="darkTheme" class="secondary">🌙 Tema oscuro</button></div></div>
+<div class="panel"><h2>Categorías</h2><p class="muted">Crea tus propias categorías, cambia su nombre y elige un color.</p>
+<form id="categoryForm"><div class="grid"><div class="wide"><label for="catName">Nombre de la categoría</label><input id="catName" required maxlength="35" placeholder="Ej. Conservas caseras"></div><div><label for="catColor">Color</label><input id="catColor" type="color" value="#79a96b"></div><div style="display:flex;align-items:end"><button style="width:100%">Añadir categoría</button></div></div></form>
+<hr><div id="categoryList"></div></div>
+</section>
+
+<section id="backup" class="hidden">
+<div class="panel"><h2>Copia de seguridad</h2><p>Exporta productos, categorías, lista de compra, preferencias y fotografías a un archivo JSON.</p><div class="actions"><button id="export">Crear copia de seguridad</button></div><label for="importFile">Restaurar una copia anterior</label><input id="importFile" type="file" accept="application/json"><p class="small">Al restaurar, los datos actuales se sustituyen por los de la copia.</p></div>
+<div class="panel"><h2>Acerca de los datos</h2><p>La información se guarda en este dispositivo. No hay sincronización automática. Haz copias periódicas y evita borrar los datos del sitio en Chrome.</p></div>
+</section>
+</main>
+<div id="viewer"><img alt="Fotografía ampliada"></div>
+<script>
+const DB='mi-despensa-db',STORE='products',SHOP='shopping',CATKEY='mi-despensa-categories',THEMEKEY='mi-despensa-theme';
+const DEFAULT_CATS=[['Despensa','#d8a34a'],['Fruta y verdura','#65a96b'],['Carne y pescado','#d87970'],['Lácteos','#78a9d1'],['Congelados','#75c5cf'],['Bebidas','#a18bd0'],['Limpieza','#9da7ad'],['Otros','#b4a18b']];
+let db, currentPhoto='', categories=loadCats(), formQty=1;
+function loadCats(){try{let x=JSON.parse(localStorage.getItem(CATKEY));return Array.isArray(x)&&x.length?x:DEFAULT_CATS.map(([name,color])=>({name,color}))}catch{return DEFAULT_CATS.map(([name,color])=>({name,color}))}}
+function saveCats(){localStorage.setItem(CATKEY,JSON.stringify(categories))}
+function applyTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem(THEMEKEY,t);$('lightTheme').classList.toggle('active',t==='light');$('darkTheme').classList.toggle('active',t==='dark')}
+const savedTheme=localStorage.getItem(THEMEKEY)||'light';document.documentElement.dataset.theme=savedTheme;
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{let d=r.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});if(!d.objectStoreNames.contains(SHOP))d.createObjectStore(SHOP,{keyPath:'id'});};r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
+function req(store,mode,fn){return new Promise((resolve,reject)=>{let tx=db.transaction(store,mode),r=fn(tx.objectStore(store));r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+const all=s=>req(s,'readonly',x=>x.getAll()),put=(s,v)=>req(s,'readwrite',x=>x.put(v)),del=(s,id)=>req(s,'readwrite',x=>x.delete(id)),clear=s=>req(s,'readwrite',x=>x.clear());
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function colorFor(name){return categories.find(c=>c.name===name)?.color||'#b4a18b'}
+function fillCategories(){let opts=categories.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');$('category').innerHTML=opts;$('filter').innerHTML='<option value="">Todas</option>'+opts}
+function setQty(n){formQty=Math.max(0,Math.min(999999,Number(n)||0));$('quantity').value=formQty;$('formQty').textContent=formQty}
+function dateState(date){if(!date)return '';let today=new Date();today.setHours(0,0,0,0);let d=new Date(date+'T00:00:00'),days=Math.ceil((d-today)/86400000);if(days<0)return 'Caducado';if(days<=7)return days===0?'Caduca hoy':`Caduca en ${days} día(s)`;return ''}
+async function resizeImage(file){return new Promise((resolve,reject)=>{let img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{let scale=Math.min(1,1100/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',.8))};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('No se pudo leer la imagen'))};img.src=url})}
+function setPhoto(file){if(!file)return;resizeImage(file).then(data=>{currentPhoto=data;$('photoStatus').textContent='Fotografía seleccionada correctamente.'}).catch(e=>alert(e.message))}
+$('galleryBtn').onclick=()=>$('galleryPhoto').click();$('cameraBtn').onclick=()=>$('cameraPhoto').click();
+$('galleryPhoto').onchange=e=>{setPhoto(e.target.files[0]);e.target.value=''};$('cameraPhoto').onchange=e=>{setPhoto(e.target.files[0]);e.target.value=''};
+$('formMinus').onclick=()=>setQty(formQty-1);$('formPlus').onclick=()=>setQty(formQty+1);
+function resetForm(){$('productForm').reset();$('editId').value='';currentPhoto='';$('photoStatus').textContent='Puedes elegir una imagen guardada o hacer una foto nueva.';$('formTitle').textContent='Añadir producto';setQty(1)}
+$('cancelEdit').onclick=resetForm;
+async function addToShopping(name,quantity,unit){let list=await all(SHOP);let existing=list.find(x=>x.name.toLowerCase()===name.toLowerCase()&&!x.done);if(existing){existing.quantity=Number(existing.quantity||0)+1;await put(SHOP,existing)}else await put(SHOP,{id:crypto.randomUUID(),name,quantity:1,unit:unit||'unidades',done:false,auto:true})}
+async function moveZeroToShopping(p){await addToShopping(p.name,1,p.unit);await del(STORE,p.id)}
+async function render(){let products=await all(STORE),q=$('search').value.toLowerCase(),cat=$('filter').value;products=products.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.category===cat)).sort((a,b)=>(a.expiry||'9999').localeCompare(b.expiry||'9999'));
+$('items').innerHTML=products.length?products.map(p=>{let st=dateState(p.expiry),cc=colorFor(p.category);return `<article class="item"><div class="itemtop">${p.photo?`<img class="thumb" data-photo="${p.id}" src="${p.photo}">`:'<div class="thumb" style="display:grid;place-items:center">🥫</div>'}<div style="min-width:0;flex:1"><h3>${esc(p.name)}</h3><span class="pill" style="background:${cc}">${esc(p.category)}</span><div class="muted">${esc(p.quantity)} ${esc(p.unit)}</div>${p.expiry?`<div class="muted ${st==='Caducado'?'expired':st?'warn':''}">${st?st+' · ':''}Fecha: ${p.expiry.split('-').reverse().join('/')}</div>`:''}</div></div><div class="actions"><div class="stepper"><button class="secondary" data-minus="${p.id}">−</button><strong>${esc(p.quantity)}</strong><button data-plus="${p.id}">+</button></div><button class="secondary" data-edit="${p.id}">Editar</button><button class="danger" data-delete="${p.id}">Eliminar</button></div></article>`}).join(''):'<div class="empty">Todavía no hay productos. Añade el primero arriba.</div>';
+document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>edit(b.dataset.edit));document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{if(confirm('¿Eliminar este producto?')){await del(STORE,b.dataset.delete);render()}});
+document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=async()=>{let p=(await all(STORE)).find(x=>x.id===b.dataset.plus);if(p){p.quantity=Number(p.quantity||0)+1;await put(STORE,p);render()}});
+document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=async()=>{let p=(await all(STORE)).find(x=>x.id===b.dataset.minus);if(!p)return;let n=Math.max(0,Number(p.quantity||0)-1);if(n===0){if(confirm(`Se ha agotado ${p.name}. ¿Pasarlo a la lista de la compra?`)){await moveZeroToShopping(p);render();renderShop()}else{p.quantity=0;await put(STORE,p);render()}}else{p.quantity=n;await put(STORE,p);render()}});
+document.querySelectorAll('[data-photo]').forEach(im=>im.onclick=()=>{$('viewer').style.display='flex';$('viewer').querySelector('img').src=im.src});
+}
+async function edit(id){let p=(await all(STORE)).find(x=>x.id===id);if(!p)return;$('editId').value=p.id;$('name').value=p.name;setQty(p.quantity);$('unit').value=p.unit;$('category').value=p.category;$('expiry').value=p.expiry||'';currentPhoto=p.photo||'';$('photoStatus').textContent=currentPhoto?'Este producto ya tiene una fotografía. Puedes sustituirla.':'Sin fotografía seleccionada.';$('formTitle').textContent='Editar producto';window.scrollTo({top:0,behavior:'smooth'})}
+$('productForm').onsubmit=async e=>{e.preventDefault();let id=$('editId').value||crypto.randomUUID(),old=(await all(STORE)).find(p=>p.id===id),p={id,name:$('name').value.trim(),quantity:formQty,unit:$('unit').value,category:$('category').value,expiry:$('expiry').value,photo:currentPhoto||old?.photo||''};if(p.quantity===0){await moveZeroToShopping(p);alert('El producto estaba a cero y se ha pasado a la lista de la compra.')}else await put(STORE,p);resetForm();render();renderShop()};
+async function renderShop(){let list=await all(SHOP);$('shoppingItems').innerHTML=list.length?list.map(p=>`<div class="item"><div style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-done="${p.id}" ${p.done?'checked':''}><div style="flex:1">${p.done?'<s>':''}<strong>${esc(p.name)}</strong>${p.done?'</s>':''}<div class="muted">${p.auto?'Añadido al agotarse':''}</div></div></div><div class="actions"><button class="danger" data-rmshop="${p.id}">Quitar</button></div></div>`).join(''):'<div class="empty">Tu lista está vacía.</div>';
+document.querySelectorAll('[data-done]').forEach(c=>c.onchange=async()=>{let p=list.find(x=>x.id===c.dataset.done);p.done=c.checked;await put(SHOP,p);renderShop()});document.querySelectorAll('[data-rmshop]').forEach(b=>b.onclick=async()=>{await del(SHOP,b.dataset.rmshop);renderShop()})}
+$('shopForm').onsubmit=async e=>{e.preventDefault();await addToShopping($('shopName').value.trim(),1,'unidades');$('shopName').value='';renderShop()};
+$('shareWhatsApp').onclick=async()=>{let list=(await all(SHOP)).filter(x=>!x.done);if(!list.length){alert('No hay productos pendientes en la lista.');return}let text='🛒 Lista de la compra\\n'+list.map(x=>'• '+x.name+(x.quantity>1?' (x'+x.quantity+')':'')).join('\\n');let url='https://wa.me/?text='+encodeURIComponent(text);window.open(url,'_blank')};
+function renderCategories(){fillCategories();$('categoryList').innerHTML=categories.map((c,i)=>`<div class="category-row"><input aria-label="Nombre de categoría" data-cat-name="${i}" value="${esc(c.name)}" style="flex:1;min-width:0"><input aria-label="Color de categoría" data-cat-color="${i}" type="color" value="${c.color}" style="width:48px;padding:3px"><div class="cat-actions"><button class="secondary" data-cat-save="${i}">Guardar</button><button class="danger" data-cat-del="${i}">Borrar</button></div></div>`).join('');document.querySelectorAll('[data-cat-save]').forEach(b=>b.onclick=async()=>{let i=Number(b.dataset.catSave),old=categories[i].name,n=document.querySelector(`[data-cat-name="${i}"]`).value.trim(),color=document.querySelector(`[data-cat-color="${i}"]`).value;if(!n)return alert('El nombre no puede estar vacío.');if(categories.some((x,j)=>j!==i&&x.name.toLowerCase()===n.toLowerCase()))return alert('Ya existe una categoría con ese nombre.');categories[i]={name:n,color};saveCats();await updateProductCategory(old,n);renderCategories();render()});document.querySelectorAll('[data-cat-del]').forEach(b=>b.onclick=async()=>{let i=Number(b.dataset.catDel),c=categories[i];if(categories.length<=1)return alert('Debe quedar al menos una categoría.');let replacement=categories.find((x,j)=>j!==i);if(!confirm(`¿Borrar «${c.name}»? Los productos de esa categoría pasarán a «${replacement.name}».`))return;categories.splice(i,1);saveCats();let ps=await all(STORE);for(let p of ps)if(p.category===c.name){p.category=replacement.name;await put(STORE,p)}renderCategories();render()})}
+async function updateProductCategory(oldName,newName){let ps=await all(STORE);for(let p of ps)if(p.category===oldName){p.category=newName;await put(STORE,p)}}
+$('categoryForm').onsubmit=e=>{e.preventDefault();let name=$('catName').value.trim(),color=$('catColor').value;if(categories.some(c=>c.name.toLowerCase()===name.toLowerCase()))return alert('Esa categoría ya existe.');categories.push({name,color});saveCats();$('catName').value='';renderCategories();render()};
+$('lightTheme').onclick=()=>applyTheme('light');$('darkTheme').onclick=()=>applyTheme('dark');
+$('export').onclick=async()=>{let data={version:2,created:new Date().toISOString(),products:await all(STORE),shopping:await all(SHOP),categories,theme:localStorage.getItem(THEMEKEY)||'light'},blob=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-despensa-copia-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.products)||!Array.isArray(d.shopping))throw Error('Formato no válido');if(!confirm('Se sustituirán los datos actuales. ¿Continuar?'))return;await clear(STORE);await clear(SHOP);for(let p of d.products)await put(STORE,p);for(let p of d.shopping)await put(SHOP,p);if(Array.isArray(d.categories)){categories=d.categories;saveCats()}if(d.theme)applyTheme(d.theme);renderCategories();alert('Copia restaurada');render();renderShop()}catch(err){alert('No se pudo restaurar: '+err.message)}e.target.value=''};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['inventory','shopping','settings','backup'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='shopping')renderShop();if(b.dataset.tab==='settings')renderCategories()});
+$('search').oninput=render;$('filter').onchange=render;$('viewer').onclick=()=>{$('viewer').style.display='none';$('viewer').querySelector('img').src=''};
+(async()=>{await openDB();fillCategories();setQty(1);applyTheme(savedTheme);await render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
+</script>
+</body></html>
