@@ -1,9 +1,10 @@
-MI DESPENSA v3 - Android 13 / PWA
+MI DESPENSA v4 - Android 13 / PWA
 
 NOVEDADES
 - Elegir fotografía desde galería/archivos o hacer una foto con la cámara.
 - Crear, renombrar, colorear y borrar categorías. Si se borra una categoría, sus productos pasan a otra categoría.
 - Tema claro y oscuro.
+- Apartado principal llamado Despensa, con selector para ordenar por categoría o fecha de caducidad.
 - Controles + y - para ajustar cantidades.
 - Al bajar un producto a cero, se pregunta si se desea pasarlo a la lista de compra. Si se confirma, sale del inventario y entra en la lista.
 - Compartir por WhatsApp la lista de compra pendiente.
@@ -22,3 +23,5 @@ DATOS Y COMPATIBILIDAD
 - Los datos no se sincronizan entre dispositivos. Haz copias periódicas.
 - GitHub Pages publica los archivos de la app; el inventario y las fotos permanecen en el almacenamiento local del navegador.
 - Es una PWA, no un APK nativo.
+
+ACTUALIZACIÓN v4: sustituye los seis archivos en el mismo repositorio y confirma cambios. El service worker usa caché v4 para forzar la descarga de la versión nueva.
